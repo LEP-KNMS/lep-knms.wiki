@@ -1,0 +1,5 @@
+* [[Home]]
+
+  * [[Activities]]
+
+  * [[Idea Notes]]
