@@ -21,3 +21,4 @@
 * ESP8266のIO15をプルダウンし忘れ
 ### 参考
 * [Standard Setup of Toolchain for Linux](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html)
+* 書込み[Make flash automation](https://black-magic.org/usage/gdb-automation.html)
