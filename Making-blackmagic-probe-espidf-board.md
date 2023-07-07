@@ -13,7 +13,9 @@
 先人に感謝🙏
 ## 手段
 設計して発注してミスして修正して成功
+![ef9uel](https://github.com/LEP-KNMS/lep-knms/assets/41364851/0567b83c-bcbd-40fd-97f2-0e75eeded955)
 ### コケたところ
+* 暗黙の前提としてESPの開発環境が揃っている前提なのでReadmeのコマンドだけでは不完全。
 * Python2.7でビルドしないといけない
 * ESPのtoolchainは最新版でよい
 * Python pipで必須関連ツールを引っ張ってくる(参考:あとで書く)
