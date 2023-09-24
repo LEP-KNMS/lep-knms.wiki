@@ -8,5 +8,6 @@
 * [Self made capacitive encoder](https://hackaday.com/2017/11/17/diy-capacitive-rotational-encoder-on-the-cheap-with-fr4/)
 * 光学式アブソエンコーダ
 * 積分スライディングモード制御+拡張状態オブザーバー
+* Velostat+PCB+銅箔で面圧マトリクスセンサ
 ## とてもたすかる
 [VSCodeデバッグの知られざる機能](https://qiita.com/_ken_/items/c5aa4841be74b06530b4)
