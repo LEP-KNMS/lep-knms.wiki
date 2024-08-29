@@ -24,6 +24,6 @@
 ### 参考
 * [Standard Setup of Toolchain for Linux](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html)
 * 書込み[Make flash automation](https://black-magic.org/usage/gdb-automation.html)
-##STM32CubeIDE　LiveExpression対応
+## STM32CubeIDE　LiveExpression対応
 * デバッガのコマンドが２つ欠落しているため、そこを実装すれば最近のバージョンのCubeIDEでもLiveExpressionがつかえる。
 * 実装するのはReadAPExとReadMemAP、古いCubeIDEは別のコマンドで代用していた。
