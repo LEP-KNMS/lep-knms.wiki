@@ -27,3 +27,26 @@
 ## STM32CubeIDE　LiveExpression対応
 * デバッガのコマンドが２つ欠落しているため、そこを実装すれば最近のバージョンのCubeIDEでもLiveExpressionがつかえる。
 * 実装するのはReadAPExとReadMemAP、古いCubeIDEは別のコマンドで代用していた。
+* ReadMemAPはfirmware_mem_readやadiv5_mem_read_bytesの実装を参考にするとよさそう。まずDP_SELECTに書き込んでｺﾞﾈｺﾞﾈする。dp_writeが使えないときはdp_low_accessで代用する（そんなことはないと思うが。）dp_low_writeを使えばエラーを無視する。
+```
+ap_mem_access_setup(ap, src, align);
+adiv5_dp_low_access(ap->dp, ADIV5_LOW_READ, ADIV5_AP_DRW, 0);
+while (--len) {
+	const uint32_t value = adiv5_dp_low_access(ap->dp, ADIV5_LOW_READ, ADIV5_AP_DRW, 0);
+	dest = adiv5_unpack_data(dest, src, value, align);
+	src += (1U << align);
+	/* Check for 10 bit address overflow */
+	if ((src ^ osrc) & 0xfffffc00U) {
+		osrc = src;
+		adiv5_dp_low_access(ap->dp, ADIV5_LOW_WRITE, ADIV5_AP_TAR, src);
+		adiv5_dp_low_access(ap->dp, ADIV5_LOW_READ, ADIV5_AP_DRW, 0);
+	}
+}
+const uint32_t value = adiv5_dp_low_access(ap->dp, ADIV5_LOW_READ, ADIV5_DP_RDBUFF, 0);
+adiv5_unpack_data(dest, src, value, align);
+```
+* ReadAPExはDP_SELレジスタにアドレス書き込み(バンクセレクト)、アドレスオフセットが16進で渡されてくる。ほかのコマンドと違ってindexじゃないので翻訳しなくていい分親切なのか？
+```
+adiv5_dp_write(dp, ADIV5_DP_SELECT, addr);
+result = adiv5_dp_read(dp, ADIV5_DP_REG(offset));
+```
